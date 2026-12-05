@@ -49,15 +49,14 @@ That needs sudo and rebuilds the initramfs.
 
 | File | Role |
 |:---|:---|
-| `backgrounds/0-moor-loop.mp4` | Default. Moor animated: 40 s seamless loop, 1080p30 H.264 |
-| `backgrounds/1-moor.png` | Moor still, with an intro in `backgrounds/intros/1-moor.mp4`: 6 s, the hills fold up out of the dark |
+| `backgrounds/0-moor.png` | Default. Moor still, the intro's last frame |
+| `backgrounds/intros/0-moor.mp4` | Moor intro: 6 s, the hills fold up out of the dark |
+| `backgrounds/loops/0-moor.mp4` | Moor animated: 40 s seamless loop, 1080p30 H.264 |
 | `backgrounds/BG1.jpg` … `BG4.jpg` | Original Dos Moos set |
 
 Cycle with the usual next-background shortcut or `omarchy theme bg next`. Extra wallpapers of your own go in `~/.config/omarchy/backgrounds/dos-moos/`.
 
-Omarchy plays a background intro only before a still, never before a video. So the intro comes with the still: with `1-moor.png` as your background, the intro plays at login and when you switch to Dos Moos, then settles on the still, which is the intro's last frame. The animated loop plays without an intro.
-
-The loop is decoded on the GPU. To save battery, set `battery_mode = "pause"` (or `"poster"`) in `~/.config/owe/config.toml` (see `/usr/share/doc/owe/config.toml.example`), then run `owe reload-config`.
+Moor uses Omarchy 4.6's background layout: a still, with its intro in `intros/` and its loop in `loops/` under the same name. The intro plays at login and when you switch to Dos Moos, then hands off to the loop. The loop's first frame matches the still, so the handoff is invisible. On battery, Omarchy shows the still instead of the loop.
 
 ## Palette
 
